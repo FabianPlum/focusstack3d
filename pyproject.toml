@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "focusstack3d"
+version = "0.1.0"
+description = "Multi-view focal-stack 3D reconstruction: shape-from-focus depth + joint multiview pose solve"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "F. Plum", email = "f.plum@fz-juelich.de" }]
+keywords = [
+    "shape-from-focus",
+    "focus-stacking",
+    "photogrammetry",
+    "point-cloud-registration",
+    "microscopy",
+    "3d-reconstruction",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "opencv-python",
+    "open3d>=0.18",
+    "tifffile",
+]
+
+[project.optional-dependencies]
+lif = ["readlif"]
+viz = ["matplotlib"]
+
+[project.scripts]
+focusstack3d = "focusstack3d.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "matplotlib",
+    "readlif",
+    "ruff>=0.6",
+]
+
+[tool.setuptools]
+packages = ["focusstack3d"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
